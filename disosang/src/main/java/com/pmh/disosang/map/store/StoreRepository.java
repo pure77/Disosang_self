@@ -23,7 +23,7 @@ public interface StoreRepository extends JpaRepository<Store, Long> {
          * - exact 검색도 전체 store를 보지 않고 nearby 후보에 대해서만 수행해 비용을 줄입니다.
          */
         WITH nearby AS (
-            SELECT /*+ MATERIALIZATION */
+            SELECT
                    s.store_id, s.lon, s.lat
             FROM store s FORCE INDEX (spx_store_location)
             WHERE MBRContains(
@@ -83,7 +83,7 @@ public interface StoreRepository extends JpaRepository<Store, Long> {
          *   기존 prefix 중심 전략을 유지합니다.
          */
         WITH nearby AS (
-            SELECT /*+ MATERIALIZATION */
+            SELECT
                    s.store_id, s.lon, s.lat
             FROM store s FORCE INDEX (spx_store_location)
             WHERE MBRContains(
@@ -165,7 +165,7 @@ public interface StoreRepository extends JpaRepository<Store, Long> {
          * - 이후 exact / prefix / token / category / address 검색은 모두 이 후보 집합에 대해서만 수행됩니다.
          */
         WITH nearby AS (
-            SELECT /*+ MATERIALIZATION */
+            SELECT
                    s.store_id, s.lon, s.lat
             FROM store s FORCE INDEX (spx_store_location)
             WHERE MBRContains(
@@ -359,7 +359,7 @@ public interface StoreRepository extends JpaRepository<Store, Long> {
 
     @Query(value = """
         WITH nearby AS (
-            SELECT /*+ MATERIALIZATION */
+            SELECT
                    s.store_id, s.lon, s.lat
             FROM store s FORCE INDEX (spx_store_location)
             WHERE MBRContains(
